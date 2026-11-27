@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>流光视频 ClipWave - 发现生活中的每一束微光</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Progressive Horror Overlay Layers -->
+  <div id="fx-vignette"></div>
+  <div id="fx-scanlines"></div>
+  <canvas id="fx-noise" width="320" height="180"></canvas>
+  <div id="fx-blood-veins"></div>
+  <div id="subliminal-flash">别回头</div>
+
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="brand" id="brand-btn" title="回到首页">
+      <div class="brand-logo" id="brand-logo">▶</div>
+      <span class="brand-name" id="brand-name">流光视频</span>
+      <span class="brand-badge" id="brand-badge">发现美好</span>
+    </div>
+
+    <form class="search-bar" id="search-form">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="搜索感兴趣的视频、UP主或生活灵感..."
+        autocomplete="off"
+      />
+      <button type="submit" title="搜索">🔍</button>
+    </form>
+
+    <div class="nav-actions">
+      <button class="audio-pill" id="audio-toggle" type="button">
+        <span id="audio-icon">🔊</span>
+        <span id="audio-label">音效开启</span>
+      </button>
+      <button class="upload-btn" id="upload-btn" type="button">+ 投稿</button>
+      <div class="user-avatar" id="user-avatar" title="个人中心">我</div>
+    </div>
+  </header>
+
+  <!-- Category Strip -->
+  <nav class="category-strip" id="category-strip">
+    <button class="cat-pill active" data-cat="all">综合推荐</button>
+    <button class="cat-pill" data-cat="vlog">生活日常</button>
+    <button class="cat-pill" data-cat="food">深夜美食</button>
+    <button class="cat-pill" data-cat="music">治愈电台</button>
+    <button class="cat-pill" data-cat="tech">数码好物</button>
+    <button class="cat-pill" data-cat="pet">萌宠日记</button>
+    <button class="cat-pill" data-cat="retro">旧时光影像</button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-layout" id="main-layout">
+    <!-- Left Column: Video Player + Info + Comments -->
+    <section class="primary-col">
+      <div class="player-card" id="player-card">
+        <div class="video-stage" id="video-stage">
+          <canvas id="video-canvas" width="960" height="540"></canvas>
+          <div class="danmaku-layer" id="danmaku-layer"></div>
+          <div class="player-hud-warning" id="player-hud-warning">
+            <span class="rec-dot"></span>
+            <span id="hud-warning-text">REC ● LIVE</span>
+          </div>
+
+          <div class="player-controls" id="player-controls">
+            <div class="timeline-track" id="timeline-track">
+              <div class="timeline-fill" id="timeline-fill"></div>
+            </div>
+            <div class="controls-row">
+              <div class="controls-left">
+                <button class="ctrl-btn" id="play-btn" type="button">⏸ 暂停</button>
+                <span id="time-display">01:14 / 04:32</span>
+                <button class="ctrl-btn" id="danmaku-btn" type="button">弹幕: 开</button>
+              </div>
+              <div class="controls-right">
+                <button class="ctrl-btn" id="quality-btn" type="button">1080P 高帧率</button>
+                <button class="ctrl-btn" id="speed-btn" type="button">1.0x</button>
+                <button class="ctrl-btn" id="fullscreen-btn" type="button">⛶ 全屏</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-info">
+          <h1 class="video-title" id="video-title">【4K治愈】雨夜街角咖啡馆的白噪音与热拿铁，陪你度过安静的周末</h1>
+          <div class="video-stats">
+            <span id="stat-views">12.8万 次观看</span>
+            <span id="stat-danmaku">862 条弹幕</span>
+            <span id="stat-date">2026-11-25 20:30 发布</span>
+            <span id="stat-online">186 人正在看</span>
+          </div>
+
+          <div class="action-bar">
+            <div class="action-buttons">
+              <button class="act-btn" id="btn-like" type="button">👍 <span id="like-count">8,421</span></button>
+              <button class="act-btn" id="btn-coin" type="button">🪙 <span id="coin-count">2,190</span></button>
+              <button class="act-btn" id="btn-fav" type="button">⭐ <span id="fav-count">5,034</span></button>
+              <button class="act-btn" id="btn-share" type="button">↗ 分享</button>
+            </div>
+
+            <div class="creator-box">
+              <div class="creator-avatar" id="creator-avatar">林</div>
+              <div class="creator-meta">
+                <span class="creator-name" id="creator-name">林间慢生活Vlog</span>
+                <span class="creator-subs" id="creator-subs">24.6万 粉丝</span>
+              </div>
+              <button class="follow-btn" id="follow-btn" type="button">+ 关注</button>
+            </div>
+          </div>
+
+          <p class="video-desc" id="video-desc">今天下了入冬后的第一场小雨，带着相机去常去的街角木屋咖啡馆坐了一下午。
+戴上耳机效果更佳，愿这杯热拿铁和窗外的雨声能洗去你一整天的疲惫～</p>
+        </div>
+      </div>
+
+      <!-- Comments -->
+      <div class="comments-card" id="comments-card">
+        <div class="comments-header">
+          <span>评论区</span>
+          <span id="comment-total" style="font-weight:400;color:var(--text-muted);font-size:13px;">(328)</span>
+        </div>
+
+        <form class="comment-composer" id="comment-form">
+          <input
+            type="text"
+            id="comment-input"
+            placeholder="发一条友善的评论，见证此刻温暖..."
+            autocomplete="off"
+          />
+          <button type="submit" id="comment-submit">发布</button>
+        </form>
+
+        <div class="comment-list" id="comment-list"></div>
+      </div>
+    </section>
+
+    <!-- Right Column: Recommendations -->
+    <aside class="sidebar-col">
+      <div class="autoplay-row">
+        <span id="autoplay-label">接下来播放 · 自动连播</span>
+        <div class="toggle-switch" id="autoplay-toggle" title="切换自动连播"></div>
+      </div>
+      <div class="rec-list" id="rec-list"></div>
+    </aside>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- STAGE 4: FULL HORROR MOVIE CLIMAX -->
+  <section id="horror-climax" aria-label="Horror Climax Scene">
+    <canvas id="climax-canvas" width="1280" height="720"></canvas>
+
+    <div class="climax-hud" id="climax-hud">
+      <div class="climax-hud-top">
+        <span id="climax-cam-label">● REC  CAM_04 // 门外走廊</span>
+        <span id="climax-clock">03:14:07 AM</span>
+      </div>
+      <div class="climax-hud-bottom">
+        <span id="climax-distance">目标距离: 6.8m</span>
+        <span id="climax-status">信号锁定: 正在注视屏幕前的人</span>
+      </div>
+    </div>
+
+    <div class="climax-prompt" id="climax-prompt">走廊里有动静……移动鼠标或点击画面查看</div>
+
+    <div id="climax-end-screen">
+      <div class="end-glitch-title" id="end-title">它已经看见你了</div>
+      <div class="end-subtext" id="end-subtext">
+        录像带播放完毕 [TAPE_00_COMPLETE]<br />
+        你刚才点击了太多次，把通道彻底打开了。<br />
+        现在，屏幕暗下来的时候，仔细听听你房间门外的声音。
+      </div>
+      <button class="rewind-btn" id="rewind-btn" type="button">[ ⏪ 倒回磁带 · 回到最初正常的网站 ]</button>
+    </div>
+  </section>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

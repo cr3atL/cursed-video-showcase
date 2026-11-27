@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-stage="0">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>视界 ViewBox - 发现好视频</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="menuBtn" aria-label="菜单">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <a class="brand" id="brandLogo" href="#home">
+        <span class="brand-icon" id="brandIcon">
+          <svg viewBox="0 0 28 20" width="28" height="20">
+            <rect width="28" height="20" rx="5" fill="currentColor" />
+            <polygon points="11,5.5 11,14.5 19,10" fill="#ffffff" />
+          </svg>
+        </span>
+        <span class="brand-text" id="brandText">视界</span>
+        <span class="brand-sub" id="brandSub">ViewBox</span>
+      </a>
+    </div>
+
+    <form class="search-bar" id="searchForm" autocomplete="off">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="搜索你感兴趣的内容..."
+        aria-label="搜索视频"
+      />
+      <button type="submit" class="search-btn" id="searchBtn" aria-label="搜索">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="21" y2="21" />
+        </svg>
+      </button>
+    </form>
+
+    <div class="topbar-right">
+      <button class="pill-btn" id="uploadBtn" title="投稿">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        <span id="uploadLabel">投稿</span>
+      </button>
+      <button class="icon-btn notif-btn" id="notifBtn" aria-label="通知">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+          <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+        </svg>
+        <span class="notif-dot" id="notifDot"></span>
+      </button>
+      <div class="avatar" id="userAvatar" title="访客">我</div>
+    </div>
+  </header>
+
+  <!-- 主布局 -->
+  <div class="layout" id="mainLayout">
+    <!-- 左侧边栏 -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="nav-group">
+        <button class="nav-item active" data-nav="home">
+          <span class="nav-ico">⌂</span>
+          <span class="nav-label" data-normal="首页" data-s1="首页" data-s2="回家" data-s3="别走">首页</span>
+        </button>
+        <button class="nav-item" data-nav="trending">
+          <span class="nav-ico">🔥</span>
+          <span class="nav-label" data-normal="热门" data-s1="热门" data-s2="都在看" data-s3="在看你">热门</span>
+        </button>
+        <button class="nav-item" data-nav="subs">
+          <span class="nav-ico">★</span>
+          <span class="nav-label" data-normal="关注" data-s1="关注" data-s2="注视" data-s3="盯着你">关注</span>
+        </button>
+      </nav>
+      <hr class="nav-divider" />
+      <nav class="nav-group">
+        <button class="nav-item" data-nav="history">
+          <span class="nav-ico">◷</span>
+          <span class="nav-label" data-normal="历史记录" data-s1="历史记录" data-s2="你的行踪" data-s3="躲不掉">历史记录</span>
+        </button>
+        <button class="nav-item" data-nav="later">
+          <span class="nav-ico">▶</span>
+          <span class="nav-label" data-normal="稍后再看" data-s1="稍后再看" data-s2="就在今晚" data-s3="就在身后">稍后再看</span>
+        </button>
+        <button class="nav-item" data-nav="liked">
+          <span class="nav-ico">♥</span>
+          <span class="nav-label" data-normal="赞过的视频" data-s1="赞过的视频" data-s2="选中的人" data-s3="已标记">赞过的视频</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer" id="sidebarFooter">
+        © 2026 视界 ViewBox
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="content" id="content">
+      <!-- 首页视图 -->
+      <section class="home-view" id="homeView">
+        <div class="category-bar" id="categoryBar">
+          <button class="chip active" data-cat="all">全部</button>
+          <button class="chip" data-cat="life">生活</button>
+          <button class="chip" data-cat="music">音乐</button>
+          <button class="chip" data-cat="food">美食</button>
+          <button class="chip" data-cat="nature">自然</button>
+          <button class="chip" data-cat="pets">萌宠</button>
+          <button class="chip" data-cat="travel">旅行</button>
+        </div>
+
+        <div class="video-grid" id="videoGrid">
+          <!-- 动态填充视频卡片 -->
+        </div>
+      </section>
+
+      <!-- 播放页视图 -->
+      <section class="watch-view hidden" id="watchView">
+        <div class="watch-primary">
+          <div class="player-shell" id="playerShell">
+            <canvas id="videoCanvas" width="960" height="540"></canvas>
+            <div class="player-overlay-rec hidden" id="playerRec">● REC <span id="recTime">00:00:00</span></div>
+            <div class="player-subliminal hidden" id="playerSubliminal"></div>
+
+            <div class="player-controls" id="playerControls">
+              <div class="progress-wrap" id="progressWrap">
+                <div class="progress-track">
+                  <div class="progress-fill" id="progressFill"></div>
+                </div>
+              </div>
+              <div class="controls-row">
+                <div class="controls-left">
+                  <button class="ctrl-btn" id="playPauseBtn" aria-label="播放/暂停">❚❚</button>
+                  <button class="ctrl-btn" id="muteBtn" aria-label="静音">🔊</button>
+                  <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.05" value="0.7" />
+                  <span class="time-display" id="timeDisplay">00:00 / 04:12</span>
+                </div>
+                <div class="controls-right">
+                  <span class="quality-badge" id="qualityBadge">1080P</span>
+                  <button class="ctrl-btn" id="backHomeBtn" title="返回首页">✕</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h1 class="watch-title" id="watchTitle">视频标题</h1>
+
+          <div class="watch-meta-row">
+            <div class="channel-box">
+              <div class="channel-avatar" id="channelAvatar">A</div>
+              <div class="channel-info">
+                <div class="channel-name" id="channelName">UP主</div>
+                <div class="channel-subs" id="channelSubs">12.4万 粉丝</div>
+              </div>
+              <button class="sub-btn" id="subscribeBtn">关注</button>
+            </div>
+
+            <div class="action-buttons">
+              <button class="action-btn" id="likeBtn">
+                <span class="action-ico" id="likeIco">👍</span>
+                <span id="likeCount">1.2万</span>
+              </button>
+              <button class="action-btn" id="dislikeBtn">
+                <span class="action-ico">👎</span>
+                <span id="dislikeText">不喜欢</span>
+              </button>
+              <button class="action-btn" id="shareBtn">
+                <span class="action-ico">↗</span>
+                <span id="shareText">分享</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="description-box" id="descriptionBox">
+            <div class="desc-stats" id="descStats">23.8万次观看 · 2天前</div>
+            <p class="desc-text" id="descText"></p>
+          </div>
+
+          <!-- 评论区 -->
+          <div class="comments-section" id="commentsSection">
+            <div class="comments-header">
+              <h2 id="commentsTitle">评论</h2>
+              <span class="comments-count" id="commentsCount">42</span>
+            </div>
+
+            <form class="comment-form" id="commentForm">
+              <div class="avatar small">我</div>
+              <input
+                type="text"
+                id="commentInput"
+                class="comment-input"
+                placeholder="发一条友善的评论见证当下..."
+                autocomplete="off"
+              />
+              <button type="submit" class="comment-submit" id="commentSubmit">发送</button>
+            </form>
+
+            <div class="comments-list" id="commentsList">
+              <!-- 动态填充评论 -->
+            </div>
+          </div>
+        </div>
+
+        <aside class="watch-sidebar">
+          <div class="upnext-header" id="upNextHeader">接下来播放</div>
+          <div class="upnext-list" id="upNextList">
+            <!-- 动态填充推荐视频 -->
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <!-- 渐进恐怖视觉滤镜层 -->
+  <div class="vignette-layer" id="vignetteLayer"></div>
+  <div class="scanlines-layer" id="scanlinesLayer"></div>
+  <div class="subliminal-flash hidden" id="subliminalFlash"></div>
+
+  <!-- 逼真的站内/系统伪通知容器 -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- 终极恐怖电影场景层 (Stage 4 Climax) -->
+  <div class="climax-overlay hidden" id="climaxOverlay">
+    <canvas id="climaxCanvas"></canvas>
+    <div class="climax-hud" id="climaxHud">
+      <div class="climax-rec">● REC <span id="climaxTimer">00:00:00</span></div>
+      <div class="climax-hint" id="climaxHint">移动手电筒查看黑暗中...</div>
+    </div>
+    <div class="aftermath-screen hidden" id="aftermathScreen">
+      <div class="aftermath-static"></div>
+      <div class="aftermath-content">
+        <div class="aftermath-rec">● SIGNAL LOST // 信号已中断</div>
+        <div class="aftermath-msg" id="aftermathMsg">它刚刚就在你身后。</div>
+        <button class="aftermath-reset" id="resetExperienceBtn">重新连接视界</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="videos.js"></script>
+  <script src="climax.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

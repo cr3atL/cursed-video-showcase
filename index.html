@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0c0f" />
+  <title>多模型互动视频站合集 · AI Model Showcase</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0c0f;
+      --bg-elev: #13151b;
+      --bg-hover: #191c24;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f4f6;
+      --text-soft: #9ca3af;
+      --text-muted: #6b7280;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 480px at 15% -10%, rgba(244, 63, 94, 0.11), transparent 60%),
+        radial-gradient(800px 460px at 88% 0%, rgba(6, 182, 212, 0.10), transparent 58%),
+        radial-gradient(700px 420px at 50% 105%, rgba(249, 115, 22, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 44px 0 56px;
+    }
+
+    /* Header */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: #d1d5db;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--text-soft);
+      font-size: 15px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(19, 21, 27, 0.78);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 550;
+      color: var(--text-soft);
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .filter-btn.active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.11);
+      border-color: var(--border-strong);
+    }
+
+    .swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex: none;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-soft);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input {
+      accent-color: #38bdf8;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--accent) 55%, rgba(255, 255, 255, 0.16));
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42), 0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+
+    .card[hidden] {
+      display: none;
+    }
+
+    /* Visual Banner */
+    .preview {
+      position: relative;
+      height: 152px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background:
+        radial-gradient(320px 180px at 85% 15%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 70%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.35));
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.015) 0 1px,
+        transparent 1px 4px
+      );
+      pointer-events: none;
+    }
+
+    .preview-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .model-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #fff;
+      background: color-mix(in srgb, var(--accent) 22%, rgba(11, 12, 15, 0.78));
+      border: 1px solid color-mix(in srgb, var(--accent) 58%, transparent);
+      backdrop-filter: blur(6px);
+    }
+
+    .model-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .kbd-index {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-soft);
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: rgba(11, 12, 15, 0.6);
+    }
+
+    .preview-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .site-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .site-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #000));
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 32%, transparent);
+      flex: none;
+    }
+
+    .site-title {
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .site-sub {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .route-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-soft);
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* Card Body */
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 18px 20px 20px;
+    }
+
+    .card-desc {
+      color: #c7ccd4;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      font-size: 12px;
+      color: var(--text-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 650;
+      color: #fff;
+      background: color-mix(in srgb, var(--accent) 85%, #111);
+      transition: filter 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.12);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 550;
+      color: var(--text-soft);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--border-strong);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer a {
+      color: var(--text-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 820px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 28px 0 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>4 MODELS · INTERACTIVE VIDEO SITE SHOWCASE</span>
+      </div>
+      <h1>多模型互动视频站合集</h1>
+      <p>
+        同一主题下由 4 个不同 AI 模型独立生成的互动视频网站。点击下方卡片按需跳转体验，每张卡片均标注对应的制作模型与核心特性；建议开启声音并在桌面端浏览器中体验完整演出。
+      </p>
+    </header>
+
+    <section class="toolbar" aria-label="模型筛选与跳转设置">
+      <div class="filters" role="tablist" aria-label="按模型筛选">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+          全部作品 (4)
+        </button>
+        <button class="filter-btn" data-filter="carbon" role="tab" aria-selected="false">
+          <span class="swatch" style="background:#f43f5e"></span>Carbon
+        </button>
+        <button class="filter-btn" data-filter="opus-5.5" role="tab" aria-selected="false">
+          <span class="swatch" style="background:#8b5cf6"></span>Opus 5.5
+        </button>
+        <button class="filter-btn" data-filter="neon" role="tab" aria-selected="false">
+          <span class="swatch" style="background:#06b6d4"></span>Neon
+        </button>
+        <button class="filter-btn" data-filter="6.2-astra" role="tab" aria-selected="false">
+          <span class="swatch" style="background:#f97316"></span>6.2 Astra
+        </button>
+      </div>
+
+      <div class="toolbar-right">
+        <label class="toggle-label" title="开启后点击主按钮会在新标签页打开，方便保留导航页进行对比">
+          <input type="checkbox" id="openNewTab" />
+          <span>默认新标签页打开</span>
+        </label>
+      </div>
+    </section>
+
+    <main class="grid" id="cardGrid">
+      <!-- 1. Carbon -->
+      <article class="card" data-model="carbon" data-href="./cursed-tube/" style="--accent: #f43f5e;">
+        <div class="preview">
+          <div class="preview-top">
+            <span class="model-badge"><span class="dot"></span>制作模型：Carbon</span>
+            <span class="kbd-index">按 1 跳转</span>
+          </div>
+          <div class="preview-bottom">
+            <div class="site-brand">
+              <div class="site-icon">▶</div>
+              <div>
+                <div class="site-title">流光视频 ClipWave</div>
+                <div class="site-sub">cursed-tube · 发现生活中的每一束微光</div>
+              </div>
+            </div>
+            <span class="route-pill">./cursed-tube/</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">
+            以“治愈系弹幕视频站”开场，内置 Canvas 播放器、实时弹幕层与 Web Audio 音效；随着观看与交互深入，暗角、扫描线、噪声画布与潜意识闪帧会逐步侵入界面。
+          </p>
+          <div class="tags">
+            <span class="tag">弹幕视频站</span>
+            <span class="tag">Web Audio 音效</span>
+            <span class="tag">渐进式异变图层</span>
+            <span class="tag">内置图片素材</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary js-jump" href="./cursed-tube/">进入页面 →</a>
+            <a class="btn-secondary" href="./cursed-tube/" target="_blank" rel="noopener">新标签页 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Opus 5.5 -->
+      <article class="card" data-model="opus-5.5" data-href="./shunkan/" style="--accent: #8b5cf6;">
+        <div class="preview">
+          <div class="preview-top">
+            <span class="model-badge"><span class="dot"></span>制作模型：Opus 5.5</span>
+            <span class="kbd-index">按 2 跳转</span>
+          </div>
+          <div class="preview-bottom">
+            <div class="site-brand">
+              <div class="site-icon">瞬</div>
+              <div>
+                <div class="site-title">瞬看 Shunkan</div>
+                <div class="site-sub">shunkan · 发现你喜欢的视频</div>
+              </div>
+            </div>
+            <span class="route-pill">./shunkan/</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">
+            仿主流视频平台布局，支持首页推荐流、搜索联想、通知面板与播放页评论互动；随着浏览进度推进，依次触发界面腐蚀、幽灵光标与全屏终幕演出。
+          </p>
+          <div class="tags">
+            <span class="tag">多阶段演进</span>
+            <span class="tag">幽灵光标</span>
+            <span class="tag">评论与通知互动</span>
+            <span class="tag">全屏终幕</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary js-jump" href="./shunkan/">进入页面 →</a>
+            <a class="btn-secondary" href="./shunkan/" target="_blank" rel="noopener">新标签页 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Neon -->
+      <article class="card" data-model="neon" data-href="./viewbox/" style="--accent: #06b6d4;">
+        <div class="preview">
+          <div class="preview-top">
+            <span class="model-badge"><span class="dot"></span>制作模型：Neon</span>
+            <span class="kbd-index">按 3 跳转</span>
+          </div>
+          <div class="preview-bottom">
+            <div class="site-brand">
+              <div class="site-icon">V</div>
+              <div>
+                <div class="site-title">视界 ViewBox</div>
+                <div class="site-sub">viewbox · 发现好视频</div>
+              </div>
+            </div>
+            <span class="route-pill">./viewbox/</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">
+            结构清晰的现代视频门户，包含分类标签、侧边栏导航与独立高潮演出模块；随着阶段变化，侧边栏文案与推荐视频悄然改写，配合合成音效步步逼近高潮。
+          </p>
+          <div class="tags">
+            <span class="tag">文案阶段异化</span>
+            <span class="tag">模块化脚本</span>
+            <span class="tag">合成环境音</span>
+            <span class="tag">高潮演出</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary js-jump" href="./viewbox/">进入页面 →</a>
+            <a class="btn-secondary" href="./viewbox/" target="_blank" rel="noopener">新标签页 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. 6.2 Astra -->
+      <article class="card" data-model="6.2-astra" data-href="./tapedeck/" style="--accent: #f97316;">
+        <div class="preview">
+          <div class="preview-top">
+            <span class="model-badge"><span class="dot"></span>制作模型：6.2 Astra</span>
+            <span class="kbd-index">按 4 跳转</span>
+          </div>
+          <div class="preview-bottom">
+            <div class="site-brand">
+              <div class="site-icon">映</div>
+              <div>
+                <div class="site-title">映带 TapeDeck</div>
+                <div class="site-sub">tapedeck · 精选短片 · 独立影像放映室</div>
+              </div>
+            </div>
+            <span class="route-pill">./tapedeck/</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">
+            暗色胶片美学的独立短片放映室，单文件内嵌多段真实影像与封面资源；在正常浏览片单与播放短片的过程中，逐步出现信号漂移并解锁未收录录像 TAPE 04。
+          </p>
+          <div class="tags">
+            <span class="tag">胶片放映室</span>
+            <span class="tag">内嵌真实影像</span>
+            <span class="tag">信号漂移</span>
+            <span class="tag">TAPE 04</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary js-jump" href="./tapedeck/">进入页面 →</a>
+            <a class="btn-secondary" href="./tapedeck/" target="_blank" rel="noopener">新标签页 ↗</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <span>快捷键：按数字键 1–4 快速跳转对应模型作品</span>
+      <span>Hosted on GitHub Pages · <a href="https://github.com/cr3atL/cursed-video-showcase" target="_blank" rel="noopener">cr3atL/cursed-video-showcase</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const cards = Array.from(document.querySelectorAll(".card"));
+    const jumpLinks = document.querySelectorAll(".js-jump");
+    const openNewTab = document.getElementById("openNewTab");
+
+    function syncJumpTarget() {
+      const blank = openNewTab.checked;
+      jumpLinks.forEach((link) => {
+        if (blank) {
+          link.setAttribute("target", "_blank");
+          link.setAttribute("rel", "noopener");
+        } else {
+          link.removeAttribute("target");
+          link.removeAttribute("rel");
+        }
+      });
+    }
+
+    openNewTab.addEventListener("change", syncJumpTarget);
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.filter;
+        filterButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        cards.forEach((card) => {
+          card.hidden = target !== "all" && card.dataset.model !== target;
+        });
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
+      const idx = Number(e.key) - 1;
+      if (idx >= 0 && idx < cards.length) {
+        const href = cards[idx].dataset.href;
+        if (openNewTab.checked) {
+          window.open(href, "_blank", "noopener");
+        } else {
+          window.location.href = href;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
